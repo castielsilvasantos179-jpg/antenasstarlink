@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "rewrites": [
+    {
+      "source": "/api/transaction/:id",
+      "destination": "/api/transaction?id=:id"
+    }
+  ]
+}

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - Starlink G3 + Case | Kit Premium via Satélite</title>
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --dark: #111111;
+      --card: #1a1a1a;
+      --border: #2a2a2a;
+      --green: #27ae60;
+      --white: #ffffff;
+      --gray: #888888;
+      --light-gray: #cccccc;
+      --pix: #03a318;
+      --accent: #27ae60;
+      --accent-light: #27ae60;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--black); color: var(--white); min-height: 100vh; }
+    header { background: rgba(0,0,0,0.95); border-bottom: 1px solid var(--border); padding: 14px 20px; display: flex; align-items: center; justify-content: center; position: sticky; top: 0; z-index: 100; }
+    header img { height: 32px; }
+    .checkout-wrapper { max-width: 1100px; margin: 0 auto; padding: 30px 20px 60px; display: grid; grid-template-columns: 1fr 420px; gap: 30px; }
+    @media (max-width: 860px) { .checkout-wrapper { grid-template-columns: 1fr; } .product-panel { order: -1; } }
+    .section-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gray); margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+    .product-panel .product-img-wrap { position: relative; border-radius: 10px; overflow: hidden; margin-bottom: 20px; background: #0d0d0d; }
+    .product-panel .product-img-wrap img { width: 100%; display: block; object-fit: cover; max-height: 280px; }
+    .product-badge { position: absolute; top: 12px; left: 12px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 1px; }
+    .product-badge-2 { position: absolute; top: 12px; right: 12px; background: #000000; color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; }
+    .thumb-row { display: flex; gap: 8px; margin-bottom: 16px; }
+    .thumb-row img { width: 64px; height: 64px; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid transparent; transition: border-color .2s; }
+    .thumb-row img.active { border-color: var(--accent); }
+    .product-name { font-size: 18px; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+    .product-desc { font-size: 13px; color: var(--light-gray); line-height: 1.6; margin-bottom: 14px; }
+    .product-items { list-style: none; margin-bottom: 16px; }
+    .product-items li { font-size: 13px; color: var(--light-gray); padding: 5px 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; }
+    .product-items li:last-child { border-bottom: none; }
+    .product-items li::before { content: '✓'; color: var(--accent-light); font-weight: 700; }
+    .price-box { background: rgb(0, 0, 0); border: 1px solid rgba(0, 0, 0, 0.3); border-radius: 10px; padding: 16px; text-align: center; margin-bottom: 16px; }
+    .price-label { font-size: 12px; color: var(--gray); margin-bottom: 4px; }
+    .price-old { font-size: 14px; color: var(--gray); text-decoration: line-through; margin-bottom: 2px; }
+    .price-value { font-size: 36px; font-weight: 800; color: var(--accent-light); }
+    .price-installments { font-size: 12px; color: var(--gray); margin-top: 4px; }
+    .trust-badges { display: flex; gap: 10px; flex-wrap: wrap; }
+    .trust-badge { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--gray); }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--light-gray); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .form-group input, .form-group select { width: 100%; background: #0f0f0f; border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; color: var(--white); font-size: 14px; transition: border-color .2s; outline: none; }
+    .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
+    .form-group input::placeholder { color: #555; }
+    .form-group select option { background: var(--dark); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+    .btn-pay { width: 100%; background: var(--pix); color: #fff; border: none; border-radius: 10px; padding: 16px; font-size: 16px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: opacity .2s, transform .1s; margin-top: 8px; }
+    .btn-pay:hover { opacity: 0.9; }
+    .btn-pay:active { transform: scale(0.99); }
+    .btn-pay:disabled { opacity: 0.6; cursor: not-allowed; }
+    .secure-note { text-align: center; font-size: 11px; color: var(--gray); margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 5px; }
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
+    .modal-overlay.active { display: flex; }
+    .modal { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px; max-width: 460px; width: 100%; text-align: center; position: relative; }
+    .modal-close { position: absolute; top: 14px; right: 16px; background: none; border: none; color: var(--gray); font-size: 22px; cursor: pointer; }
+    .modal h2 { font-size: 20px; margin-bottom: 6px; }
+    .modal .modal-subtitle { font-size: 13px; color: var(--gray); margin-bottom: 24px; }
+    .pix-amount { font-size: 28px; font-weight: 800; color: var(--pix); margin-bottom: 20px; }
+    .qr-container { background: #fff; border-radius: 12px; padding: 16px; display: inline-block; margin-bottom: 20px; }
+    .qr-container img { width: 200px; height: 200px; display: block; }
+    .pix-code-wrap { background: #0f0f0f; border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 16px; word-break: break-all; font-size: 11px; color: var(--light-gray); max-height: 80px; overflow-y: auto; text-align: left; }
+    .btn-copy { width: 100%; background: var(--pix); color: #fff; border: none; border-radius: 8px; padding: 13px; font-size: 14px; font-weight: 700; cursor: pointer; margin-bottom: 12px; transition: opacity .2s; }
+    .btn-copy:hover { opacity: 0.85; }
+    .btn-copy.copied { background: var(--green); }
+    .pix-timer { font-size: 12px; color: var(--gray); margin-bottom: 16px; }
+    .pix-timer strong { color: var(--white); }
+    .status-check { font-size: 13px; color: var(--gray); display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .spinner { width: 14px; height: 14px; border: 2px solid var(--border); border-top-color: var(--pix); border-radius: 50%; animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .success-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 1100; align-items: center; justify-content: center; }
+    .success-overlay.active { display: flex; }
+    .success-box { background: var(--card); border: 1px solid var(--green); border-radius: 16px; padding: 40px; text-align: center; max-width: 400px; }
+    .success-icon { font-size: 60px; margin-bottom: 16px; }
+    .success-box h2 { font-size: 24px; color: var(--green); margin-bottom: 10px; }
+    .success-box p { font-size: 14px; color: var(--light-gray); }
+    .error-msg { background: rgba(231,76,60,0.1); border: 1px solid rgba(231,76,60,0.3); border-radius: 8px; padding: 12px; font-size: 13px; color: #e74c3c; margin-bottom: 12px; display: none; }
+    .error-msg.active { display: block; }
+    .quantity-selector { display: flex; align-items: center; gap: 12px; background: #0f0f0f; border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+    .quantity-selector label { margin: 0; font-size: 12px; font-weight: 600; color: var(--light-gray); text-transform: uppercase; letter-spacing: 0.5px; flex-shrink: 0; }
+    .quantity-selector select { background: transparent; border: none; color: var(--white); font-size: 14px; padding: 0; outline: none; flex: 1; }
+    .quantity-selector select option { background: var(--dark); }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="https://cdn.cookielaw.org/logos/9dab7956-8e3b-4787-bcc5-96b37152bafe/fae8d10f-7123-44b6-9a6f-7b651f2bd1d3/72478460-f9f9-4c1e-9e35-93fad7dcc301/Starlink_Name_White.png" alt="Starlink">
+</header>
+
+<div class="checkout-wrapper">
+  <div class="form-column">
+    <div class="card">
+      <div class="section-title">Dados Pessoais</div>
+      <div class="form-group">
+        <label>Nome Completo *</label>
+        <input type="text" id="name" placeholder="João da Silva" autocomplete="name">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>CPF *</label>
+          <input type="text" id="cpf" placeholder="000.000.000-00" maxlength="14">
+        </div>
+        <div class="form-group">
+          <label>Telefone / WhatsApp *</label>
+          <input type="text" id="phone" placeholder="(11) 99999-9999" maxlength="15">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>E-mail *</label>
+        <input type="email" id="email" placeholder="joao@email.com" autocomplete="email">
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Endereço de Entrega</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>CEP *</label>
+          <input type="text" id="zip" placeholder="00000-000" maxlength="9">
+        </div>
+        <div class="form-group" style="display:flex;align-items:flex-end;">
+          <button onclick="buscarCEP()" style="width:100%;background:var(--border);color:#fff;border:none;border-radius:8px;padding:12px;cursor:pointer;font-size:13px;font-weight:600;">Buscar CEP</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Rua / Logradouro *</label>
+        <input type="text" id="street" placeholder="Av. Paulista" autocomplete="street-address">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Número *</label>
+          <input type="text" id="street_number" placeholder="1000">
+        </div>
+        <div class="form-group">
+          <label>Complemento</label>
+          <input type="text" id="complement" placeholder="Apto 42">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Bairro *</label>
+        <input type="text" id="neighborhood" placeholder="Bela Vista">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Cidade *</label>
+          <input type="text" id="city" placeholder="São Paulo">
+        </div>
+        <div class="form-group">
+          <label>Estado *</label>
+          <select id="state">
+            <option value="">Selecione</option>
+            <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+            <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+            <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+            <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+            <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+            <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+            <option selected>SP</option><option>SE</option><option>TO</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Pagamento via PIX</div>
+      <div style="background:rgba(50,188,173,0.08);border:1px solid rgba(50,188,173,0.3);border-radius:10px;padding:14px;margin-bottom:16px;display:flex;align-items:center;gap:12px;">
+        <svg viewBox="0 0 512 512" style="width:36px;height:36px;flex-shrink:0;" fill="#32bcad">
+          <path d="M242.4 292.5C247.8 287.1 255.1 284.4 262.5 284.4s14.65 2.698 20.24 8.291l84.62 84.62c6.246 6.246 16.37 6.246 22.62 0l22.62-22.62c6.246-6.246 6.246-16.37 0-22.62l-84.62-84.62c-11.44-11.44-11.44-29.98 0-41.42l84.62-84.62c6.246-6.246 6.246-16.37 0-22.62l-22.62-22.62c-6.246-6.246-16.37-6.246-22.62 0l-84.62 84.62c-11.44 11.44-29.98 11.44-41.42 0l-84.62-84.62c-6.246-6.246-16.37-6.246-22.62 0l-22.62 22.62c-6.246 6.246-6.246 16.37 0 22.62l84.62 84.62c11.44 11.44 11.44 29.98 0 41.42l-84.62 84.62c-6.246 6.246-6.246 16.37 0 22.62l22.62 22.62c6.246 6.246 16.37 6.246 22.62 0l84.62-84.62z"/>
+        </svg>
+        <div>
+          <div style="font-weight:700;font-size:14px;color:#32bcad;">Pagamento Instantâneo via PIX</div>
+          <div style="font-size:12px;color:var(--gray);margin-top:2px;">Aprovação em segundos • Disponível 24h • Sem taxas extras</div>
+        </div>
+      </div>
+
+      <div class="error-msg" id="errorMsg"></div>
+
+      <div style="background:var(--border);border-radius:10px;padding:14px;margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--gray);margin-bottom:6px;">
+          <span id="productLabel">Starlink G3 + Case Premium</span>
+          <span id="productPrice">R$ 999,90</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--gray);margin-bottom:6px;">
+          <span>Frete</span>
+          <span style="color:var(--green);">Grátis</span>
+        </div>
+        <div style="border-top:1px solid #3a3a3a;margin:10px 0;"></div>
+        <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:700;">
+          <span>Total</span>
+          <span style="color:var(--accent-light);" id="totalPrice">R$ 999,90</span>
+        </div>
+      </div>
+
+      <button class="btn-pay" id="btnPay" onclick="processarPagamento()">
+         FINALIZAR PEDIDO
+      </button>
+      <div class="secure-note">🔒 Pagamento 100% seguro e criptografado</div>
+    </div>
+  </div>
+
+  <div class="product-panel">
+    <div class="card">
+      <div class="product-img-wrap">
+        <img id="mainImg" src="img/g3.jpg" alt="Starlink G3 + Case">
+        <div class="product-badge">Premium</div>
+        
+      </div>
+      <div class="thumb-row">
+        <img class="active" src="img/g302.jpg" onclick="changeImg(this)" alt="img1">
+        <img src="img/g30.jpg" onclick="changeImg(this)" alt="img2">
+        <img src="img/g304.jpg" onclick="changeImg(this)" alt="img3">
+        <img src="img/g305.jpg" onclick="changeImg(this)" alt="img4">
+      </div>
+      <div class="product-name">Starlink standard gen3 — Kit Premium de Internet via Satélite</div>
+      <div class="product-desc">
+        Especificações Técnicas: Antena com matriz eletrônica em fases e campo de visão de 110° para conectividade via satélite.
+Compatibilidade: Roteador Wi-Fi 6 opera em tri-band com 4x4 MU-MIMO, ideal para até 235 dispositivos.
+Performance e Benchmarks: Resistente a condições climáticas extremas, opera de -30°C a 50°C e suporta ventos de até 96 km/h.
+Recursos Avançados: Inclui Wi-Fi 6, duas portas Ethernet e é compatível com nós de malha Starlink para alcance estendido.
+      </div>
+      <ul class="product-items">
+        <li>Antena Starlink G3 (última geração)</li>
+        <li>Case de proteção premium</li>
+        <li>Cabo de conexão reforçado</li>
+        <li>Tripé profissional de instalação</li>
+        <li>Roteador Wi-Fi 6</li>
+        <li>Fonte de alimentação</li>
+        <li>1 ano de garantia</li>
+        <li>1 ano de suporte técnico prioritário</li>
+      </ul>
+
+      <div class="form-group">
+        <div class="quantity-selector">
+          <label for="quantity">Quantidade:</label>
+          <select id="quantity" onchange="atualizarTotal()">
+            <option value="1">1 unidade</option>
+            <option value="2">2 unidades</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="price-box">
+       
+        <div class="price-old">De R$ 2.299,90</div>
+        <div class="price-value" id="unitPrice">R$ 999,90</div>
+        <div class="price-installments">Pagamento único via PIX • Economize R$ 1.300,00</div>
+      </div>
+      <div class="trust-badges">
+        <div class="trust-badge"><span>🔒</span> Compra Segura</div>
+        <div class="trust-badge"><span>🚚</span> Frete Grátis</div>
+        <div class="trust-badge"><span>✅</span> Garantia 1 ano</div>
+        <div class="trust-badge"><span>⭐</span> Kit Premium</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal PIX -->
+<div class="modal-overlay" id="pixModal">
+  <div class="modal">
+    <button class="modal-close" onclick="fecharModal()">✕</button>
+    <div style="font-size:32px;margin-bottom:8px;">🟢</div>
+    <h2>Pague com PIX</h2>
+    <div class="modal-subtitle">Escaneie o QR Code ou copie o código abaixo</div>
+    <div class="pix-amount" id="pixAmount">R$ 999,90</div>
+    <div class="qr-container"><img id="qrCodeImg" src="" alt="QR Code PIX"></div>
+    <div class="pix-code-wrap" id="pixCodeText">Carregando código PIX...</div>
+    <button class="btn-copy" id="btnCopy" onclick="copiarPIX()">📋 Copiar Código PIX</button>
+    <div class="pix-timer">Expira em: <strong id="countdown">30:00</strong></div>
+    <div class="status-check"><div class="spinner"></div> Aguardando confirmação do pagamento...</div>
+  </div>
+</div>
+
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <div class="success-icon">✅</div>
+    <h2>Pagamento Confirmado!</h2>
+    <p>Seu pedido foi recebido com sucesso.<br>Em breve você receberá um e-mail de confirmação.</p>
+    <p style="margin-top:16px;font-size:12px;color:var(--gray);">ID da transação: <span id="txId" style="color:var(--white);"></span></p>
+  </div>
+</div>
+
+<script>
+  const PRODUCT = { name: 'Starlink G3 + Case - Kit Premium de Internet via Satélite', unitPrice: 99990, unitPriceDisplay: 'R$ 999,90' };
+
+  function changeImg(el) {
+    document.getElementById('mainImg').src = el.src;
+    document.querySelectorAll('.thumb-row img').forEach(i => i.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  function atualizarTotal() {
+    const quantity = parseInt(document.getElementById('quantity').value) || 1;
+    const totalAmount = PRODUCT.unitPrice * quantity;
+    const totalDisplay = (totalAmount / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    
+    document.getElementById('totalPrice').textContent = totalDisplay;
+    document.getElementById('productLabel').textContent = `${PRODUCT.name} x${quantity}`;
+    document.getElementById('productPrice').textContent = totalDisplay;
+    document.getElementById('pixAmount').textContent = totalDisplay;
+    document.getElementById('btnPay').textContent = `Pagar ${totalDisplay} via PIX`;
+  }
+
+  document.getElementById('cpf').addEventListener('input', function() {
+    let v = this.value.replace(/\D/g,'');
+    v = v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');
+    this.value = v;
+  });
+  document.getElementById('phone').addEventListener('input', function() {
+    let v = this.value.replace(/\D/g,'');
+    if (v.length <= 10) v = v.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3');
+    else v = v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3');
+    this.value = v;
+  });
+  document.getElementById('zip').addEventListener('input', function() {
+    let v = this.value.replace(/\D/g,'').replace(/(\d{5})(\d)/,'$1-$2');
+    this.value = v;
+  });
+
+  async function buscarCEP() {
+    const cep = document.getElementById('zip').value.replace(/\D/g,'');
+    if (cep.length !== 8) { alert('CEP inválido.'); return; }
+    try {
+      const r = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+      const d = await r.json();
+      if (d.erro) { alert('CEP não encontrado.'); return; }
+      document.getElementById('street').value = d.logradouro || '';
+      document.getElementById('neighborhood').value = d.bairro || '';
+      document.getElementById('city').value = d.localidade || '';
+      document.getElementById('state').value = d.uf || '';
+    } catch(e) { alert('Erro ao buscar CEP.'); }
+  }
+
+  function validar() {
+    const campos = ['name','cpf','phone','email','zip','street','street_number','neighborhood','city','state'];
+    const labels = ['Nome Completo','CPF','Telefone','E-mail','CEP','Rua','Número','Bairro','Cidade','Estado'];
+    for (let i = 0; i < campos.length; i++) {
+      if (!document.getElementById(campos[i]).value.trim()) {
+        mostrarErro(`Campo obrigatório: ${labels[i]}`);
+        document.getElementById(campos[i]).focus();
+        return false;
+      }
+    }
+    const cpf = document.getElementById('cpf').value.replace(/\D/g,'');
+    if (cpf.length !== 11) { mostrarErro('CPF inválido.'); return false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById('email').value)) { mostrarErro('E-mail inválido.'); return false; }
+    return true;
+  }
+
+  function mostrarErro(msg) {
+    const el = document.getElementById('errorMsg');
+    el.textContent = '⚠️ ' + msg;
+    el.classList.add('active');
+    setTimeout(() => el.classList.remove('active'), 5000);
+  }
+
+  async function processarPagamento() {
+    if (!validar()) return;
+    const btn = document.getElementById('btnPay');
+    btn.disabled = true;
+    btn.textContent = '⏳ Gerando PIX...';
+    
+    const quantity = parseInt(document.getElementById('quantity').value) || 1;
+    const totalAmount = PRODUCT.unitPrice * quantity;
+    
+    const payload = {
+      amount: totalAmount,
+      customer: { name: document.getElementById('name').value.trim(), email: document.getElementById('email').value.trim(), phone: document.getElementById('phone').value.trim(), document: document.getElementById('cpf').value.trim() },
+      items: [{ name: PRODUCT.name, quantity: quantity, unit_price: PRODUCT.unitPrice }],
+      shipping: { street: document.getElementById('street').value.trim(), street_number: document.getElementById('street_number').value.trim(), complement: document.getElementById('complement').value.trim(), zip_code: document.getElementById('zip').value.trim(), neighborhood: document.getElementById('neighborhood').value.trim(), city: document.getElementById('city').value.trim(), state: document.getElementById('state').value.trim() },
+      metadata: { product: 'starlink-g3-case', quantity: quantity }
+    };
+    try {
+      const res = await fetch('/api/create-pix', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const data = await res.json();
+      if (!res.ok || data.error) { 
+        console.error('Erro na API:', data);
+        const errorMsg = data.error || data.message || 'Erro ao gerar PIX.';
+        const details = data.details ? ' (' + JSON.stringify(data.details) + ')' : '';
+        mostrarErro(`${errorMsg}${details}`); 
+        btn.disabled = false;
+        atualizarTotal();
+        return; 
+      }
+      const txData = data.data || data;
+      const pixCode = txData.pixCode || txData.pix?.qr_code || '';
+      const qrUrl = txData.pixQrCodeUrl || txData.pix?.qr_code_url || '';
+      const txId = txData.transactionId || txData.id || '';
+      document.getElementById('pixCodeText').textContent = pixCode || 'Código PIX não disponível';
+      document.getElementById('qrCodeImg').src = qrUrl || (pixCode ? `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(pixCode)}` : '');
+      document.getElementById('pixModal').classList.add('active');
+      iniciarContagem(30 * 60);
+      iniciarPolling(txId);
+    } catch(e) { mostrarErro('Erro de conexão.'); }
+    btn.disabled = false;
+    atualizarTotal();
+  }
+
+  function copiarPIX() {
+    const code = document.getElementById('pixCodeText').textContent;
+    navigator.clipboard.writeText(code).then(() => {
+      const btn = document.getElementById('btnCopy');
+      btn.textContent = '✅ Código Copiado!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = '📋 Copiar Código PIX'; btn.classList.remove('copied'); }, 3000);
+    });
+  }
+
+  let countdownInterval, pollingInterval;
+  function iniciarContagem(s) {
+    clearInterval(countdownInterval);
+    countdownInterval = setInterval(() => {
+      if (s <= 0) { clearInterval(countdownInterval); document.getElementById('countdown').textContent = 'Expirado'; return; }
+      s--;
+      document.getElementById('countdown').textContent = `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+    }, 1000);
+  }
+  function iniciarPolling(txId) {
+    if (!txId) return;
+    clearInterval(pollingInterval);
+    pollingInterval = setInterval(async () => {
+      try {
+        const r = await fetch(`/api/transaction/${txId}`);
+        const d = await r.json();
+        if ((d.data?.status || d.status) === 'PAID') {
+          clearInterval(pollingInterval); clearInterval(countdownInterval);
+          document.getElementById('txId').textContent = txId;
+          document.getElementById('pixModal').classList.remove('active');
+          document.getElementById('successOverlay').classList.add('active');
+        }
+      } catch(e) {}
+    }, 5000);
+  }
+  function fecharModal() {
+    document.getElementById('pixModal').classList.remove('active');
+    clearInterval(pollingInterval); clearInterval(countdownInterval);
+  }
+
+  // Inicializar o total na carga da página
+  window.addEventListener('load', atualizarTotal);
+</script>
+<footer style="all: initial; display: block; width: 100%; padding: 20px 0; background-color: transparent; font-family: sans-serif;">
+    <div class="direitos" style="
+        display: block !important;
+        text-align: center !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+        color: #333 !important;
+        font-size: 14px !important;
+        line-height: 1.5 !important;
+        text-decoration: none !important;
+        text-transform: none !important;
+        letter-spacing: normal !important;
+    ">
+        © Starlink © 2024  
+
+        Starlink é uma divisão da SpaceX. Visite-nos em 
+        <a href="https://spacex.com" target="_blank" style="color: #005288 !important; text-decoration: underline !important;">spacex.com</a>
+    </div>
+</footer>
+
+</body>
+</html>

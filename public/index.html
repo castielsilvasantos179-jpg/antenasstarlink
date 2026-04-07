@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Starlink — Escolha seu Kit</title>
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --card: #1a1a1a;
+      --border: #2a2a2a;
+      --green: #27ae60;
+      --white: #ffffff;
+      --gray: #888888;
+      --light-gray: #cccccc;
+      --pix: #03a318;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--black); color: var(--white); min-height: 100vh; }
+    header { background: rgba(0,0,0,0.95); border-bottom: 1px solid var(--border); padding: 16px 20px; display: flex; align-items: center; justify-content: center; }
+    header img { height: 36px; }
+    .hero { text-align: center; padding: 60px 20px 40px; }
+    .hero h1 { font-size: 36px; font-weight: 800; margin-bottom: 12px; }
+    .hero p { font-size: 16px; color: var(--light-gray); max-width: 500px; margin: 0 auto; }
+    .products { max-width: 1000px; margin: 0 auto; padding: 20px 20px 60px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    @media (max-width: 768px) { .products { grid-template-columns: 1fr; } .hero h1 { font-size: 26px; } }
+    .product-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: transform .2s, border-color .2s; }
+    .product-card:hover { transform: translateY(-4px); border-color: #444; }
+    .product-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+    .product-card .info { padding: 20px; }
+    .product-card .tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 3px 10px; border-radius: 20px; display: inline-block; margin-bottom: 10px; }
+    .tag-g2 { background: rgba(39,174,96,0.15); color: #27ae60; }
+    .tag-mini { background: rgba(39,174,96,0.15); color: #27ae60; }
+    .tag-g3 { background: rgba(39,174,96,0.15); color: #27ae60; }
+    .product-card h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .product-card p { font-size: 13px; color: var(--gray); line-height: 1.5; margin-bottom: 16px; }
+    .price { font-size: 26px; font-weight: 800; margin-bottom: 16px; }
+    .price-g2 { color: #ffffff; }
+    .price-mini { color: #ffffff; }
+    .price-g3 { color: #ffffff; }
+    .btn-checkout { display: block; width: 100%; background: var(--pix); color: #fff; border: none; border-radius: 8px; padding: 13px; font-size: 14px; font-weight: 700; cursor: pointer; text-align: center; text-decoration: none; transition: opacity .2s; }
+    .btn-checkout:hover { opacity: 0.85; }
+    footer { text-align: center; padding: 20px; font-size: 12px; color: var(--gray); border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+<header>
+  <img src="https://cdn.cookielaw.org/logos/9dab7956-8e3b-4787-bcc5-96b37152bafe/fae8d10f-7123-44b6-9a6f-7b651f2bd1d3/72478460-f9f9-4c1e-9e35-93fad7dcc301/Starlink_Name_White.png" alt="Starlink">
+</header>
+
+<div class="hero">
+  <h1>Escolha seu Kit Starlink</h1>
+  <p>Internet via satélite de alta velocidade. Conecte-se em qualquer lugar do planeta.</p>
+</div>
+
+<div class="products">
+  <div class="product-card">
+    <img src="img/g2.jpg" alt="g2.jpg">
+    <div class="info">
+      <span class="tag tag-g2">Kit Completo</span>
+      <h2>Starlink G2</h2>
+      <p>Kit completo com antena, roteador, cabo e tripé. Ideal para residências e pequenas empresas. Mensalidade de R$100,00 primeiros 90 dias de teste grátis.</p>
+      <div class="price price-g2">R$ 699,90</div>
+      <a href="/checkout-g2.html" class="btn-checkout">CONTINUAR</a>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <img src="img/mini.jpg" alt="mini.jpg">
+    <div class="info">
+      <span class="tag tag-mini">Compacto</span>
+      <h2>Starlink Mini</h2>
+      <p>O menor kit Starlink disponível. com case e suporte de ventosas inclusos. 
+mensalmente de R$ 164,00 primeiros 90 dias de teste grátis.</p>
+      <div class="price price-mini">R$ 599,90</div>
+      <a href="/checkout-mini.html" class="btn-checkout">CONTINUAR</a>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <img src="img/g3.jpg" alt="g3.jpg">
+    <div class="info">
+      <span class="tag tag-g3">Premium</span>
+      <h2>Starlink standard gen3</h2>
+      <p>Starlink standard gen3 — Kit Premium de Internet via Satélite de última geração. mensalidade R$ 120,00 primeiros 90 dias de teste grátis</p>
+      <div class="price price-g3">R$ 999,90</div>
+      <a href="/checkout-g3case.html" class="btn-checkout">CONTINUAR</a>
+    </div>
+  </div>
+</div>
+
+
+<footer>
+        <div class="direitos">
+            © Starlink © 2024
+            Starlink é uma divisão da SpaceX. Visite-nos em spacex.com
+        </div>
+    </footer>
+
+</body>
+</html>
